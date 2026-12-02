@@ -1,0 +1,11 @@
+name: staging
+variables:
+  - name: baseUrl
+    value: http://localhost:3001
+    description: ""
+  - name: username
+    value: demo-staging
+    description: ""
+  - secret: true
+    name: password
+    description: ""

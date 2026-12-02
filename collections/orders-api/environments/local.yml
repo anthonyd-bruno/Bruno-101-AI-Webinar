@@ -1,0 +1,11 @@
+name: local
+variables:
+  - name: baseUrl
+    value: http://localhost:3000
+    description: ""
+  - name: username
+    value: demo-local
+    description: ""
+  - secret: true
+    name: password
+    description: ""

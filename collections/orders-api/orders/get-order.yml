@@ -1,0 +1,33 @@
+info:
+  name: get-order
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{baseUrl}}/orders/{{orderId}}"
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.status
+      operator: eq
+      value: created
+    - expression: res.body.sku
+      operator: isString
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  # Get order
+
+  Fetches the order created by `create-order`, using `{{orderId}}`.
+
+  Checked with declarative assertions instead of a test script.

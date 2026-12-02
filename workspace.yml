@@ -1,0 +1,20 @@
+opencollection: 1.0.0
+info:
+  name: "Bruno 101 + AI Webinar"
+  type: workspace
+
+collections:
+  - name: "Orders API"
+    path: "collections/orders-api"
+
+specs:
+
+docs: |-
+  # Bruno 101 + AI Webinar
+
+  Demo workspace for the December webinar. Start the mock API with
+  `node mock-servers/orders-api.js`, then open the collection.
+
+  - **Orders API**: requests, environments, tests and the Collection Runner.
+
+  See `README.md` in the workspace folder for the full walkthrough.

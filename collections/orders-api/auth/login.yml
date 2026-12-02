@@ -1,0 +1,60 @@
+info:
+  name: login
+  type: http
+  seq: 1
+  tags:
+    - smoke
+
+http:
+  method: POST
+  url: "{{baseUrl}}/auth/login"
+  body:
+    type: json
+    data: |-
+      {
+        "username": "{{username}}",
+        "password": "{{password}}"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        // Keep the token in memory for the rest of the run.
+        // bru.setVar never writes to disk.
+        // run time variable
+        bru.setVar("accessToken", res.getBody().token);
+
+        // collection environment variable
+        // bru.setEnvVar(key, value)
+
+        // collection variable
+        // bru.setCollectionVar(key, value)
+
+        // global environment variable
+        // bru.setGlobalEnvVar(key, value)
+    - type: tests
+      code: |-
+        test("login returns 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("response carries a token", function () {
+          expect(res.getBody().token).to.be.a("string");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: |-
+  # Login
+
+  Exchanges `username` and `password` for a bearer token.
+
+  The post-response script stores the token in the runtime variable
+  `accessToken`, which the requests in `orders/` reuse.

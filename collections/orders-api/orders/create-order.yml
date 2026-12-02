@@ -1,0 +1,64 @@
+info:
+  name: create-order
+  type: http
+  seq: 1
+  tags:
+    - smoke
+
+http:
+  method: POST
+  url: "{{baseUrl}}/orders"
+  body:
+    type: json
+    data: |-
+      {
+        "sku": "BRU-101",
+        "qty": 2
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        // Hand the new order's id to the next request.
+        bru.setVar("orderId", res.getBody().id);
+    - type: tests
+      code: |-
+        test("returns 201", function () {
+          expect(res.getStatus()).to.equal(201);
+        });
+
+        test("echoes the sku and quantity", function () {
+          const order = res.getBody();
+          expect(order.sku).to.equal("BRU-101");
+          expect(order.qty).to.equal(2);
+        });
+  assertions:
+    - expression: res.body.sku
+      operator: eq
+      value: BRU-101
+      description: checks the sku
+    - expression: res.body.qty
+      operator: eq
+      value: "2"
+      description: checks the qty
+    - expression: res.headers['content-type']
+      operator: eq
+      value: application/json
+      description: checks content-type
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: |-
+  # Create order
+
+  Creates an order and saves its `id` as the runtime variable `orderId`.
+
+  Auth is inherited from the `orders` folder, which sends
+  `Authorization: Bearer {{accessToken}}`.

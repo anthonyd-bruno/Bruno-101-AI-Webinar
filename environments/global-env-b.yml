@@ -1,0 +1,5 @@
+name: global-env-b
+variables:
+  - name: name
+    value: a
+    description: ""
